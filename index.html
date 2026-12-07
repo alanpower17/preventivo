@@ -192,6 +192,8 @@ footer { font-size: 12px; color: var(--muted); text-align: center; }
     }
   }
   ad.addEventListener('input', render); pr.addEventListener('change', render); render();
+  // link diverso nella stessa scheda: ricarica, così la pagina non resta coi dati del preventivo di prima (07/12/2026)
+  window.addEventListener('hashchange', function () { location.reload(); });
   // Conferma: la scelta va al Modulo Google del titolare (nessun account richiesto); l'ufficio la legge e crea il documento.
   if (C.form && !isSample && D.s) {
     $('confirm').hidden = false;
