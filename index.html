@@ -126,6 +126,7 @@ footer { font-size: 12px; color: var(--muted); text-align: center; }
 
   <div class="note"><b>Il budget resta sotto il vostro controllo.</b> Ogni fase parte solo dopo la vostra approvazione. La pubblicità viene pagata direttamente a Meta con il vostro metodo di pagamento e non passa da noi. Pagine e account restano vostri.</div>
   <div class="note">Le visualizzazioni sono stimate in modo prudente (€ <span id="cpm"></span> ogni 1.000; nelle nostre campagne la media reale è stata più bassa). La divisione tra le fasi è indicativa: la decidiamo insieme sui risultati veri. Compenso di gestione alla conferma, per l'intera stagione, senza canoni mensili.</div>
+  <div class="note" id="note-lp" hidden>Il portale MyLunaPark.it e i relativi canali restano di esclusiva titolarità di MyLunaPark. Gli eventuali ricavi generati sul portale (sponsorizzazioni, spazi pubblicitari, collaborazioni commerciali o altre iniziative), anche se collegati al luna park o all'evento promosso, spettano interamente a MyLunaPark e non danno luogo a compensi, quote o riconoscimenti a favore del cliente.</div>
   <footer>MyLunaPark.it · Promozione digitale</footer>
 </main>
 
@@ -148,6 +149,7 @@ footer { font-size: 12px; color: var(--muted); text-align: center; }
   var kind = D.k === 'l' ? 'luna_park' : 'pista';
   var S = C.slider[kind], phases = C.phases[D.t ? 'turisti' : kind];
   var kindLabel = kind === 'luna_park' ? 'Luna Park' : 'Pista di pattinaggio sul ghiaccio';
+  if (kind === 'luna_park') $('note-lp').hidden = false; // ricavi del portale: di MyLunaPark (titolare 07/12/2026)
   $('sample').hidden = !isSample;
   $('ref').textContent = D.r; $('valid').textContent = D.v;
   $('kind').textContent = kindLabel; $('where').textContent = D.w; $('where-wrap').hidden = !D.w;
